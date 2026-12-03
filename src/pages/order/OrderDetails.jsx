@@ -182,7 +182,7 @@ const OrderDetails = ({ token }) => {
               <Row label='Courier' value={shipment.courierName || '—'} />
               <Row label='AWB' value={shipment.awb || '—'} />
               {shipment.currentLocation && <Row label='Location' value={shipment.currentLocation} />}
-              {shipment.providerOrderId && <Row label='Velocity Order' value={shipment.providerOrderId} />}
+              {shipment.providerOrderId && <Row label='Carrier Ref' value={shipment.providerOrderId} />}
 
               <div className='flex flex-wrap gap-2 mt-3'>
                 {!shipment.awb && shipment.status !== 'cancelled' && (
@@ -193,7 +193,7 @@ const OrderDetails = ({ token }) => {
                 {shipment.labelUrl && <a href={shipment.labelUrl} target='_blank' rel='noreferrer' className='inline-flex items-center gap-1.5 px-3 py-2 text-sm font-semibold rounded-lg bg-white border border-line text-fg hover:bg-surface-2'><FileText size={14} /> Label</a>}
                 {shipment.carrierTrackUrl && <a href={shipment.carrierTrackUrl} target='_blank' rel='noreferrer' className='inline-flex items-center gap-1.5 px-3 py-2 text-sm font-semibold rounded-lg bg-white border border-line text-fg hover:bg-surface-2'><MapPinned size={14} /> Track</a>}
               </div>
-              {!shipment.awb && <p className='text-[11px] text-muted mt-2'>Order created at Velocity as a new order. Click <span className='font-semibold text-fg'>Assign Courier</span> to allocate a delivery partner — the AWB, label and live tracking will then appear here.</p>}
+              {!shipment.awb && <p className='text-[11px] text-muted mt-2'>Order created at the carrier. Click <span className='font-semibold text-fg'>Assign Courier</span> to allocate a delivery partner — the AWB, label and live tracking will then appear here.</p>}
             </Card>
           )}
         </div>

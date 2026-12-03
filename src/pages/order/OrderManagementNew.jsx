@@ -99,7 +99,7 @@ const OrderManagementNew = ({ token }) => {
   }
   const changeStatus = (orderId, status) => act('/api/order/status', { orderId, status }, `Marked ${status}`)
 
-  // Ship an order: allocate a courier via Velocity, get AWB + label, move to Pickuped.
+  // Ship an order: allocate a courier via Delhivery, get AWB + label, move to Pickuped.
   const ship = async (o) => {
     if (!shipSettings?.effectiveWarehouse) { setShowShipSetup(true); return toast.error('Set up a pickup warehouse first') }
     setShipping((s) => ({ ...s, [o._id]: true }))
@@ -574,13 +574,13 @@ const ShippingSetupModal = ({ token, settings, onClose, onSaved }) => {
     <div className='fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4' onClick={onClose}>
       <div className='bg-white rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-auto p-6' onClick={(e) => e.stopPropagation()}>
         <div className='flex items-center justify-between mb-4'>
-          <h2 className='text-lg font-heading font-extrabold text-fg flex items-center gap-2'><Truck size={18} className='text-accent' /> Shipping — Velocity</h2>
+          <h2 className='text-lg font-heading font-extrabold text-fg flex items-center gap-2'><Truck size={18} className='text-accent' /> Shipping — Delhivery</h2>
           <button onClick={onClose} className='p-1.5 rounded-lg hover:bg-surface-2'><X size={18} /></button>
         </div>
 
         {/* Connection status */}
         <div className={`rounded-xl border px-4 py-3 mb-4 text-sm flex items-center gap-2 ${settings?.configured ? 'bg-success/5 border-success/30 text-success' : 'bg-danger/5 border-danger/30 text-danger'}`}>
-          {settings?.configured ? <><CheckCircle2 size={15} /> Credentials configured ({settings.provider}) — API access is verified when you create a warehouse or ship</> : <><XCircle size={15} /> Not configured — set VELOCITY_USERNAME &amp; VELOCITY_PASSWORD in the backend env</>}
+          {settings?.configured ? <><CheckCircle2 size={15} /> Credentials configured ({settings.provider}) — API access is verified when you create a warehouse or ship</> : <><XCircle size={15} /> Not configured — set DELHIVERY_API_KEY in the backend env</>}
         </div>
 
         {/* Warehouse */}
@@ -593,7 +593,7 @@ const ShippingSetupModal = ({ token, settings, onClose, onSaved }) => {
               <p className='text-[11px] text-muted mt-1'>To change it, create a new one below.</p>
             </div>
           ) : (
-            <p className='text-xs text-muted mb-3'>Create your pickup warehouse in Velocity from your company address. Orders are picked up from here.</p>
+            <p className='text-xs text-muted mb-3'>Register your pickup location in Delhivery from your company address. Orders are picked up from here.</p>
           )}
           <div className='grid grid-cols-2 gap-2 mt-3'>
             <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder='Warehouse name' className={f + ' col-span-2'} />
